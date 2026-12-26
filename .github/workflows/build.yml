@@ -10,6 +10,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '9.2.1' }
       - run: unzip -o "BlizzardMod*.zip"
+      - run: |
+          sed -i 's/^import simsdlc.util.render.Render3D;/&\nimport simsdlc.util.render.BlizzardPipelines;/' BlizzardMod/src/main/java/simsdlc/modules/impl/render/Blizzard.java
       - run: gradle build
         working-directory: BlizzardMod
       - uses: actions/upload-artifact@v4
